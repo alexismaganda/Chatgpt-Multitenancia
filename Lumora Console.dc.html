@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(127,127,127,.32);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+textarea,input,select,button{font-family:inherit}
+table{border-spacing:0}
+@keyframes lmblink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+@keyframes lmfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="{{ shellStyle }}">
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<div style="height:100%;display:flex;align-items:center;justify-content:center;position:relative;background:var(--bg,#fff)">
+  <div style="position:absolute;top:18px;right:20px;display:flex;gap:8px">
+    <button onClick="{{ toggleLang }}" style="height:34px;padding:0 12px;border:1px solid var(--border,#e4e4e7);border-radius:8px;background:var(--card,#fff);color:var(--fg,#09090b);font-size:12px;font-weight:600;cursor:pointer">{{ langLabel }}</button>
+    <button onClick="{{ toggleTheme }}" style="width:34px;height:34px;border:1px solid var(--border,#e4e4e7);border-radius:8px;background:var(--card,#fff);color:var(--fg,#09090b);display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <sc-if value="{{ isDark }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+      <sc-if value="{{ isLight }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></sc-if>
+    </button>
+  </div>
+  <div style="width:384px;max-width:90vw;animation:lmfade .4s ease">
+    <div style="display:flex;align-items:center;gap:11px;justify-content:center;margin-bottom:26px">
+      <div style="width:38px;height:38px;border-radius:11px;background:var(--primary);color:var(--primaryfg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px">L</div>
+      <span style="font-size:23px;font-weight:700;letter-spacing:-.025em">Lumora</span>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:16px;background:var(--card);padding:28px 26px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+      <h1 style="margin:0 0 4px;font-size:19px;font-weight:600;text-align:center">{{ t.signin_title }}</h1>
+      <p style="margin:0 0 22px;font-size:13px;color:var(--mutedfg);text-align:center">{{ t.signin_sub }}</p>
+      <label style="display:block;font-size:12.5px;font-weight:500;margin-bottom:6px">{{ t.email }}</label>
+      <input placeholder="nombre@empresa.com" style="width:100%;height:38px;padding:0 12px;border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--fg);font-size:13.5px;margin-bottom:15px;outline:none"/>
+      <label style="display:block;font-size:12.5px;font-weight:500;margin-bottom:6px">{{ t.password }}</label>
+      <input type="password" placeholder="••••••••••" style="width:100%;height:38px;padding:0 12px;border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--fg);font-size:13.5px;margin-bottom:20px;outline:none"/>
+      <button onClick="{{ loginAdmin }}" style="width:100%;height:40px;border:none;border-radius:8px;background:var(--primary);color:var(--primaryfg);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:18px">{{ t.signin }}</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <span style="font-size:11px;color:var(--mutedfg);white-space:nowrap">{{ t.demo_hint }}</span>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button onClick="{{ loginAdmin }}" style="flex:1;height:38px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);font-size:13px;font-weight:500;cursor:pointer">{{ t.demo_admin }}</button>
+        <button onClick="{{ loginUser }}" style="flex:1;height:38px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);font-size:13px;font-weight:500;cursor:pointer">{{ t.demo_user }}</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:11.5px;color:var(--mutedfg);margin-top:18px">{{ t.login_foot }}</p>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isApp }}">
+<div style="display:flex;height:100%;width:100%">
+
+  <div style="width:60px;flex:0 0 60px;background:var(--rail,#f4f4f5);border-right:1px solid var(--border,#e4e4e7);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:5px">
+    <div title="Logo" style="width:34px;height:34px;border-radius:10px;background:var(--primary);color:var(--primaryfg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-bottom:12px">L</div>
+    <button onClick="{{ goChat }}" title="{{ t.nav_chat }}" style="width:42px;height:42px;border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:{{ navChatBg }};color:{{ navChatFg }}">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <sc-if value="{{ isAdmin }}">
+      <button onClick="{{ goPanel }}" title="{{ t.nav_panel }}" style="width:42px;height:42px;border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:{{ navPanelBg }};color:{{ navPanelFg }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
+      <button onClick="{{ goRoles }}" title="{{ t.nav_roles }}" style="width:42px;height:42px;border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:{{ navRolesBg }};color:{{ navRolesFg }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </button>
+    </sc-if>
+    <div style="flex:1"></div>
+    <button onClick="{{ toggleLang }}" title="Idioma" style="width:42px;height:32px;border:none;border-radius:8px;background:transparent;color:var(--mutedfg);font-size:11px;font-weight:700;cursor:pointer">{{ langLabel }}</button>
+    <button onClick="{{ toggleTheme }}" title="Tema" style="width:42px;height:36px;border:none;border-radius:8px;background:transparent;color:var(--mutedfg);display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <sc-if value="{{ isDark }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+      <sc-if value="{{ isLight }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></sc-if>
+    </button>
+    <button onClick="{{ logout }}" title="{{ t.logout }}" style="width:42px;height:36px;border:none;border-radius:8px;background:transparent;color:var(--mutedfg);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:2px">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+    </button>
+  </div>
+
+  <sc-if value="{{ isChat }}">
+  <div style="width:300px;flex:0 0 300px;background:var(--sidebar,#fafafa);border-right:1px solid var(--border,#e4e4e7);display:flex;flex-direction:column;overflow:hidden">
+    <sc-if value="{{ isAdmin }}">
+      <div style="padding:16px 14px 10px">
+        <div style="font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mutedfg);margin-bottom:7px">{{ t.company }}</div>
+        <div style="position:relative">
+          <select value="{{ companyId }}" onChange="{{ onCompanyChange }}" style="appearance:none;-webkit-appearance:none;width:100%;height:36px;padding:0 30px 0 11px;border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--fg);font-size:13px;font-weight:500;cursor:pointer;outline:none">
+            <sc-for list="{{ companyList }}" as="co"><option value="{{ co.id }}">{{ co.name }}</option></sc-for>
+          </select>
+          <span style="position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mutedfg);display:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </div>
+        <div style="position:relative;margin-top:10px">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mutedfg);display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input value="{{ userSearchVal }}" onChange="{{ onUserSearch }}" placeholder="{{ t.search_users }}" style="width:100%;height:34px;padding:0 10px 0 31px;border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--fg);font-size:13px;outline:none"/>
+        </div>
+      </div>
+      <div style="padding:2px 14px 6px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mutedfg);display:flex;justify-content:space-between"><span>{{ t.users }}</span><span style="font-family:'Geist Mono',monospace;font-weight:500">{{ vm.userCount }}</span></div>
+      <div style="flex:1;overflow-y:auto;padding:0 8px 12px">
+        <sc-for list="{{ userList }}" as="u" hint-placeholder-count="5">
+          <button onClick="{{ u.onToggle }}" style="width:100%;display:flex;align-items:center;gap:9px;padding:8px;border:none;border-radius:9px;background:{{ u.rowBg }};color:var(--fg);cursor:pointer;text-align:left">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--muted);color:var(--mutedfg);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;flex:0 0 28px">{{ u.initials }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ u.name }}</div>
+              <span style="display:inline-block;font-size:9.5px;font-weight:600;padding:1px 6px;border-radius:5px;margin-top:3px;background:{{ u.roleBg }};color:{{ u.roleFg }}">{{ u.roleLabel }}</span>
+            </div>
+            <span style="width:7px;height:7px;border-radius:50%;background:{{ u.dot }};flex:0 0 7px"></span>
+          </button>
+          <sc-if value="{{ u.expanded }}">
+            <div style="margin:1px 0 6px 31px;display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--border);padding-left:8px">
+              <sc-for list="{{ u.convs }}" as="cv">
+                <button onClick="{{ cv.onSelect }}" style="width:100%;text-align:left;border:none;background:{{ cv.bg }};color:{{ cv.fg }};padding:6px 9px;border-radius:7px;cursor:pointer;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cv.title }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isUser }}">
+      <div style="padding:16px 14px 10px">
+        <button onClick="{{ newChat }}" style="width:100%;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--fg);font-weight:500;font-size:13px;cursor:pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>{{ t.new_chat }}
+        </button>
+      </div>
+      <div style="padding:2px 14px 8px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mutedfg)">{{ t.conversations }}</div>
+      <div style="flex:1;overflow-y:auto;padding:0 8px 12px;display:flex;flex-direction:column;gap:1px">
+        <sc-for list="{{ selfConvs }}" as="cv" hint-placeholder-count="4">
+          <button onClick="{{ cv.onSelect }}" style="width:100%;text-align:left;border:none;background:{{ cv.bg }};color:{{ cv.fg }};padding:9px 10px;border-radius:8px;cursor:pointer">
+            <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cv.title }}</div>
+            <div style="font-size:11px;color:var(--mutedfg);margin-top:2px">{{ cv.when }}</div>
+          </button>
+        </sc-for>
+      </div>
+      <div style="border-top:1px solid var(--border);padding:11px 14px;display:flex;align-items:center;gap:10px">
+        <div style="width:30px;height:30px;border-radius:50%;background:var(--muted);color:var(--mutedfg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">{{ vm.selfInitials }}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ vm.selfName }}</div>
+          <div style="font-size:11px;color:var(--mutedfg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ vm.selfCompany }}</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg,#fff);overflow:hidden">
+
+    <sc-if value="{{ isChat }}">
+      <div style="height:57px;flex:0 0 57px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ vm.convTitle }}</div>
+          <sc-if value="{{ isAdmin }}"><div style="font-size:12px;color:var(--mutedfg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ vm.curUserName }} · {{ vm.curCompanyName }}</div></sc-if>
+        </div>
+        <span style="font-size:11px;font-weight:500;color:var(--mutedfg);border:1px solid var(--border);border-radius:7px;padding:4px 9px;white-space:nowrap">{{ t.model }}</span>
+        <sc-if value="{{ isAdmin }}">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--amber);background:var(--amberbg);border-radius:7px;padding:4px 9px;white-space:nowrap">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>{{ t.readonly }}
+          </span>
+        </sc-if>
+      </div>
+      <div ref="{{ msgRef }}" style="flex:1;overflow-y:auto;padding:26px 20px 10px">
+        <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+          <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
+            <div style="display:flex;gap:13px;align-items:flex-start;animation:lmfade .25s ease">
+              <div style="width:30px;height:30px;border-radius:{{ m.avatarRadius }};flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;background:{{ m.avatarBg }};color:{{ m.avatarFg }}">{{ m.avatarText }}</div>
+              <div style="flex:1;min-width:0;padding-top:3px">
+                <div style="font-size:12.5px;font-weight:600;margin-bottom:5px">{{ m.author }}</div>
+                <div style="font-size:14px;line-height:1.68;white-space:pre-wrap">{{ m.text }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ vm.emptyConv }}">
+            <div style="text-align:center;color:var(--mutedfg);padding:60px 0;font-size:14px">{{ t.empty_conv }}</div>
+          </sc-if>
+          <sc-if value="{{ typing }}">
+            <div style="display:flex;gap:13px;align-items:flex-start">
+              <div style="width:30px;height:30px;border-radius:9px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;background:var(--primary);color:var(--primaryfg)">L</div>
+              <div style="display:flex;gap:5px;padding-top:13px">
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--mutedfg);animation:lmblink 1.4s infinite"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--mutedfg);animation:lmblink 1.4s infinite .2s"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--mutedfg);animation:lmblink 1.4s infinite .4s"></span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <div style="padding:12px 20px 20px">
+        <div style="max-width:760px;margin:0 auto">
+          <sc-if value="{{ isAdmin }}">
+            <div style="display:flex;align-items:center;gap:9px;justify-content:center;font-size:12.5px;color:var(--mutedfg);background:var(--muted);border-radius:11px;padding:13px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>{{ t.readonly_note }}
+            </div>
+          </sc-if>
+          <sc-if value="{{ isUser }}">
+            <div style="display:flex;align-items:flex-end;gap:8px;border:1px solid var(--input);border-radius:15px;background:var(--card);padding:8px 8px 8px 15px">
+              <textarea value="{{ composerValue }}" onChange="{{ onComposerInput }}" onKeyDown="{{ onComposerKey }}" rows="1" placeholder="{{ t.composer_ph }}" style="flex:1;border:none;outline:none;resize:none;background:transparent;color:var(--fg);font-size:14px;line-height:1.5;max-height:150px;padding:7px 0"></textarea>
+              <button onClick="{{ sendMessage }}" style="width:34px;height:34px;border-radius:10px;border:none;background:var(--primary);color:var(--primaryfg);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 34px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+              </button>
+            </div>
+            <div style="text-align:center;font-size:11px;color:var(--mutedfg);margin-top:8px">{{ t.composer_foot }}</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPanel }}">
+      <div style="flex:1;overflow-y:auto">
+        <div style="max-width:1100px;margin:0 auto;padding:28px 30px 44px">
+          <div style="margin-bottom:22px">
+            <h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">{{ t.panel_title }}</h1>
+            <div style="font-size:13px;color:var(--mutedfg);margin-top:3px">{{ t.panel_sub }}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px">
+            <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+              <div style="border:1px solid var(--border);border-radius:13px;background:var(--card);padding:17px 18px">
+                <div style="font-size:12px;color:var(--mutedfg);font-weight:500">{{ k.label }}</div>
+                <div style="font-size:27px;font-weight:700;margin-top:7px;letter-spacing:-.02em">{{ k.value }}</div>
+                <div style="font-size:11.5px;color:var(--mutedfg);margin-top:4px">{{ k.note }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:16px">
+            <div style="border:1px solid var(--border);border-radius:13px;background:var(--card);padding:19px">
+              <div style="font-size:14px;font-weight:600">{{ t.usage_title }}</div>
+              <div style="font-size:12px;color:var(--mutedfg);margin-top:2px">{{ t.usage_sub }}</div>
+              <div style="display:flex;flex-direction:column;gap:15px;margin-top:18px">
+                <sc-for list="{{ usageByCompany }}" as="row" hint-placeholder-count="4">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span style="font-weight:500">{{ row.name }}</span><span style="color:var(--mutedfg);font-family:'Geist Mono',monospace">{{ row.convs }}</span></div>
+                    <div style="height:9px;border-radius:5px;background:var(--muted);overflow:hidden"><div style="height:100%;width:{{ row.pct }}%;background:var(--primary);border-radius:5px"></div></div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:13px;background:var(--card);padding:19px">
+              <div style="font-size:14px;font-weight:600">{{ t.status_title }}</div>
+              <div style="display:flex;align-items:baseline;gap:7px;margin-top:16px">
+                <span style="font-size:32px;font-weight:700;letter-spacing:-.02em">{{ stat.active }}</span>
+                <span style="font-size:13px;color:var(--mutedfg)">/ {{ stat.total }} {{ t.active_word }}</span>
+              </div>
+              <div style="height:10px;display:flex;border-radius:6px;overflow:hidden;margin:14px 0;background:var(--muted)">
+                <div style="width:{{ stat.activePct }}%;background:var(--green)"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><span style="width:8px;height:8px;border-radius:50%;background:var(--green)"></span><span style="flex:1">{{ t.active_word }}</span><span style="font-family:'Geist Mono',monospace;color:var(--mutedfg)">{{ stat.active }}</span></div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><span style="width:8px;height:8px;border-radius:50%;background:var(--mutedfg)"></span><span style="flex:1">{{ t.disabled_word }}</span><span style="font-family:'Geist Mono',monospace;color:var(--mutedfg)">{{ stat.disabled }}</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:13px;background:var(--card);overflow:hidden">
+            <div style="padding:16px 19px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px">{{ t.recent_title }}</div>
+            <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:720px">
+              <thead><tr>
+                <th style="text-align:left;padding:10px 19px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_user }}</th>
+                <th style="text-align:left;padding:10px 14px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_company }}</th>
+                <th style="text-align:left;padding:10px 14px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_role }}</th>
+                <th style="text-align:left;padding:10px 14px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_status }}</th>
+                <th style="text-align:left;padding:10px 14px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_last }}</th>
+                <th style="text-align:right;padding:10px 14px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_convs }}</th>
+                <th style="text-align:right;padding:10px 19px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_msgs }}</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ recentActivity }}" as="r" hint-placeholder-count="6">
+                  <tr style="border-top:1px solid var(--border)">
+                    <td style="padding:11px 19px">
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <div style="width:28px;height:28px;border-radius:50%;background:var(--muted);color:var(--mutedfg);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;flex:0 0 28px">{{ r.initials }}</div>
+                        <div><div style="font-weight:500">{{ r.name }}</div><div style="font-size:11.5px;color:var(--mutedfg)">{{ r.email }}</div></div>
+                      </div>
+                    </td>
+                    <td style="padding:11px 14px;color:var(--mutedfg)">{{ r.company }}</td>
+                    <td style="padding:11px 14px"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:{{ r.roleBg }};color:{{ r.roleFg }}">{{ r.roleLabel }}</span></td>
+                    <td style="padding:11px 14px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ r.dot }}"></span><span style="color:{{ r.statusColor }}">{{ r.statusLabel }}</span></span></td>
+                    <td style="padding:11px 14px;color:var(--mutedfg);font-family:'Geist Mono',monospace;font-size:12px">{{ r.last }}</td>
+                    <td style="padding:11px 14px;text-align:right;font-family:'Geist Mono',monospace">{{ r.convs }}</td>
+                    <td style="padding:11px 19px;text-align:right;font-family:'Geist Mono',monospace">{{ r.msgs }}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isRoles }}">
+      <div style="flex:1;overflow-y:auto">
+        <div style="max-width:1000px;margin:0 auto;padding:28px 30px 44px">
+          <div style="margin-bottom:22px">
+            <h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">{{ t.roles_title }}</h1>
+            <div style="font-size:13px;color:var(--mutedfg);margin-top:3px">{{ t.roles_sub }}</div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:13px;background:var(--card);overflow:hidden;margin-bottom:16px">
+            <div style="padding:16px 19px;border-bottom:1px solid var(--border)">
+              <div style="font-weight:600;font-size:14px">{{ t.matrix_title }}</div>
+              <div style="font-size:12px;color:var(--mutedfg);margin-top:2px">{{ t.matrix_sub }}</div>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:13px">
+              <thead><tr>
+                <th style="text-align:left;padding:11px 19px;font-size:11px;font-weight:600;color:var(--mutedfg)">{{ t.col_perm }}</th>
+                <th style="text-align:center;padding:11px 14px;font-size:11px;font-weight:600;color:var(--mutedfg)">{{ t.role_admin }}</th>
+                <th style="text-align:center;padding:11px 14px;font-size:11px;font-weight:600;color:var(--mutedfg)">{{ t.role_agent }}</th>
+                <th style="text-align:center;padding:11px 19px;font-size:11px;font-weight:600;color:var(--mutedfg)">{{ t.role_viewer }}</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ permRows }}" as="p" hint-placeholder-count="6">
+                  <tr style="border-top:1px solid var(--border)">
+                    <td style="padding:12px 19px;font-weight:500">{{ p.label }}</td>
+                    <td style="padding:12px 14px;text-align:center">
+                      <span style="display:inline-flex;width:20px;height:20px;border-radius:6px;background:var(--muted);border:1.5px solid var(--border);align-items:center;justify-content:center;color:var(--mutedfg)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    </td>
+                    <td style="padding:12px 14px;text-align:center">
+                      <button onClick="{{ p.onAgent }}" style="display:inline-flex;width:20px;height:20px;border-radius:6px;align-items:center;justify-content:center;cursor:pointer;background:{{ p.agentBg }};border:1.5px solid {{ p.agentBorder }};color:var(--primaryfg)">
+                        <sc-if value="{{ p.agentChecked }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+                      </button>
+                    </td>
+                    <td style="padding:12px 19px;text-align:center">
+                      <button onClick="{{ p.onViewer }}" style="display:inline-flex;width:20px;height:20px;border-radius:6px;align-items:center;justify-content:center;cursor:pointer;background:{{ p.viewerBg }};border:1.5px solid {{ p.viewerBorder }};color:var(--primaryfg)">
+                        <sc-if value="{{ p.viewerChecked }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+                      </button>
+                    </td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:13px;background:var(--card);overflow:hidden">
+            <div style="padding:16px 19px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px">{{ t.users_roles_title }}</div>
+            <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+              <thead><tr>
+                <th style="text-align:left;padding:10px 19px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_user }}</th>
+                <th style="text-align:left;padding:10px 14px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_company }}</th>
+                <th style="text-align:left;padding:10px 14px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_status }}</th>
+                <th style="text-align:left;padding:10px 19px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mutedfg)">{{ t.col_role }}</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ allUsers }}" as="u" hint-placeholder-count="8">
+                  <tr style="border-top:1px solid var(--border)">
+                    <td style="padding:11px 19px">
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <div style="width:28px;height:28px;border-radius:50%;background:var(--muted);color:var(--mutedfg);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;flex:0 0 28px">{{ u.initials }}</div>
+                        <div><div style="font-weight:500">{{ u.name }}</div><div style="font-size:11.5px;color:var(--mutedfg)">{{ u.email }}</div></div>
+                      </div>
+                    </td>
+                    <td style="padding:11px 14px;color:var(--mutedfg)">{{ u.company }}</td>
+                    <td style="padding:11px 14px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:{{ u.dot }}"></span><span style="color:{{ u.statusColor }}">{{ u.statusLabel }}</span></span></td>
+                    <td style="padding:11px 19px">
+                      <div style="position:relative;display:inline-block">
+                        <select value="{{ u.roleValue }}" onChange="{{ u.onRole }}" style="appearance:none;-webkit-appearance:none;height:32px;padding:0 28px 0 11px;border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--fg);font-size:12.5px;font-weight:500;cursor:pointer;outline:none">
+                          <option value="admin">{{ t.role_admin }}</option>
+                          <option value="agent">{{ t.role_agent }}</option>
+                          <option value="viewer">{{ t.role_viewer }}</option>
+                        </select>
+                        <span style="position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--mutedfg);display:flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+                      </div>
+                    </td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:820},&quot;primaryColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#059669&quot;,&quot;#2563eb&quot;,&quot;#7c3aed&quot;,&quot;#ea580c&quot;,&quot;#18181b&quot;],&quot;default&quot;:&quot;#059669&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;},&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;},&quot;defaultLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;es&quot;,&quot;en&quot;],&quot;default&quot;:&quot;es&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.companies = this.buildData();
+    this.selfId = 'c2-u1';
+    this.state = {
+      screen:'login', section:'chat',
+      theme: (props && props.defaultTheme) || 'light',
+      lang: (props && props.defaultLang) || 'es',
+      isAdmin:true, companyId:'c1', expandedUserId:null, userId:null, convId:null,
+      input:'', userSearch:'', typing:false,
+      perms: {
+        view_own:{agent:true, viewer:true},
+        view_all:{agent:false, viewer:false},
+        switch_company:{agent:false, viewer:false},
+        manage_users:{agent:false, viewer:false},
+        assign_roles:{agent:false, viewer:false},
+        view_panel:{agent:true, viewer:false}
+      }
+    };
+    this.msgRef = React.createRef();
+  }
+
+  buildData(){
+    const M=(role,text)=>({role,text});
+    const reschedule=[
+      M('user','¿Puedes ayudarme a redactar un correo para reagendar una reunión con un cliente?'),
+      M('assistant','Por supuesto. Aquí tienes una propuesta:\n\nAsunto: Reagendar nuestra reunión\n\nHola [Nombre]:\n\nSurgió un imprevisto y me gustaría reagendar nuestra reunión. ¿Te vendría bien el jueves a las 11:00 o el viernes a las 16:00? Quedo atento a tu disponibilidad.\n\nSaludos cordiales.'),
+      M('user','Hazlo un poco más breve y formal.'),
+      M('assistant','Claro:\n\nAsunto: Reagendar reunión\n\nEstimado/a [Nombre]:\n\nPor un imprevisto, ¿sería posible reagendar nuestra reunión al jueves 11:00 o viernes 16:00? Agradezco su comprensión.\n\nCordialmente.')
+    ];
+    const campaign=[
+      M('user','Necesito ideas para la campaña de email del Q3 enfocada en clientes inactivos.'),
+      M('assistant','Aquí tienes un enfoque en tres fases:\n\n1. Reactivación suave — recuérdales el valor del producto con un caso de uso concreto.\n2. Incentivo — un descuento o beneficio por tiempo limitado.\n3. Última oportunidad — escasez y urgencia antes de pausar la comunicación.\n\n¿Quieres que desarrolle el copy de cada correo?'),
+      M('user','Sí, y propón 3 líneas de asunto para el primero.'),
+      M('assistant','Líneas de asunto para la fase 1:\n\n• "Te extrañamos — esto cambió desde tu última visita"\n• "Una forma más rápida de hacer lo que ya hacías"\n• "Hola de nuevo 👋 tenemos algo para ti"')
+    ];
+    const summary=[
+      M('user','Resume los puntos clave de la reunión de planeación de ayer.'),
+      M('assistant','Puntos principales:\n\n• Se priorizó el lanzamiento del módulo de reportes para agosto.\n• Marketing presentará la propuesta de campaña la próxima semana.\n• Se asignó a Soporte la revisión de los tickets pendientes de nivel 2.\n• Próxima reunión: martes 10:00.')
+    ];
+    const translate=[
+      M('user','Traduce este copy al inglés manteniendo un tono profesional: "Optimiza tu operación con automatización inteligente."'),
+      M('assistant','"Streamline your operations with intelligent automation."\n\nUna alternativa algo más cálida:\n"Run your operations smarter with intelligent automation."')
+    ];
+    const analysis=[
+      M('user','¿Qué métricas debería seguir para medir la retención de clientes?'),
+      M('assistant','Las más relevantes:\n\n• Churn rate mensual y anual.\n• Net Revenue Retention (NRR).\n• Tasa de recompra / renovación.\n• Customer Lifetime Value (LTV).\n• NPS y CSAT como señales tempranas.\n\n¿Quieres que arme un tablero base con estas métricas?')
+    ];
+    const onboarding=[
+      M('user','Diseña un flujo de onboarding de 3 pasos para nuevos usuarios.'),
+      M('assistant','Propuesta:\n\n1. Bienvenida + configuración de perfil (datos mínimos).\n2. Acción de valor: que el usuario complete su primera tarea real guiado.\n3. Activación: invitar a su equipo o conectar una integración clave.\n\nMantén cada paso bajo 60 segundos.')
+    ];
+
+    const C=(id,title,when,messages)=>({id,title,when,messages});
+    const U=(id,name,email,role,active,last,convs)=>({id,name,email,role,active,last,convs});
+
+    return [
+      {id:'c1', name:'Northwind Logistics', users:[
+        U('c1-u1','Ana García','ana.garcia@northwind.com','admin',true,'hace 12 min',[
+          C('c1-u1-1','Optimización de rutas',  'hoy', analysis),
+          C('c1-u1-2','Correo a transportistas','ayer', reschedule),
+          C('c1-u1-3','Resumen de planeación',  'hace 3 d', summary)
+        ]),
+        U('c1-u2','Luis Romero','luis.romero@northwind.com','agent',true,'hace 1 h',[
+          C('c1-u2-1','Reporte de incidencias','hoy', summary),
+          C('c1-u2-2','Traducción de aviso','hace 2 d', translate)
+        ]),
+        U('c1-u3','María Solís','maria.solis@northwind.com','viewer',false,'hace 21 d',[
+          C('c1-u3-1','Consulta de inventario','hace 21 d', analysis)
+        ])
+      ]},
+      {id:'c2', name:'Acme Retail', users:[
+        U('c2-u1','Carlos Méndez','carlos.mendez@acme.com','agent',true,'hace 4 min',[
+          C('c2-u1-1','Plan de campaña Q3','hoy', campaign),
+          C('c2-u1-2','Resumen de tickets','ayer', summary),
+          C('c2-u1-3','Traducción de copy','hace 2 d', translate)
+        ]),
+        U('c2-u2','Sofía Duarte','sofia.duarte@acme.com','viewer',true,'hace 3 h',[
+          C('c2-u2-1','Reporte semanal','hoy', summary),
+          C('c2-u2-2','Ideas de promoción','hace 4 d', campaign)
+        ]),
+        U('c2-u3','Jorge Pérez','jorge.perez@acme.com','agent',false,'hace 9 d',[
+          C('c2-u3-1','Correo de seguimiento','hace 9 d', reschedule)
+        ])
+      ]},
+      {id:'c3', name:'Globex Health', users:[
+        U('c3-u1','Elena Ruiz','elena.ruiz@globex.com','admin',true,'hace 38 min',[
+          C('c3-u1-1','Flujo de onboarding','hoy', onboarding),
+          C('c3-u1-2','Métricas de retención','ayer', analysis)
+        ]),
+        U('c3-u2','Pablo Navarro','pablo.navarro@globex.com','agent',true,'hace 2 h',[
+          C('c3-u2-1','Recordatorio a pacientes','hoy', reschedule)
+        ])
+      ]},
+      {id:'c4', name:'Initech Finance', users:[
+        U('c4-u1','Diego Torres','diego.torres@initech.com','viewer',true,'hace 5 h',[
+          C('c4-u1-1','Resumen trimestral','hoy', summary)
+        ]),
+        U('c4-u2','Laura Vega','laura.vega@initech.com','agent',false,'hace 33 d',[
+          C('c4-u2-1','Traducción de reporte','hace 33 d', translate)
+        ])
+      ]}
+    ];
+  }
+
+  // ---- lookups ----
+  findCompany(id){ return this.companies.find(c=>c.id===id); }
+  findUser(uid){ for(const c of this.companies){ const u=c.users.find(x=>x.id===uid); if(u) return u; } return null; }
+  locate(uid){ for(const c of this.companies){ const u=c.users.find(x=>x.id===uid); if(u) return {company:c,user:u}; } return {}; }
+  currentConv(){ const u=this.findUser(this.state.userId); if(!u) return null; return u.convs.find(cv=>cv.id===this.state.convId) || u.convs[0]; }
+
+  // ---- nav / auth ----
+  loginAdmin = ()=>{ const co=this.companies[0]; const u=co.users[0]; this.setState({screen:'app',isAdmin:true,section:'chat',companyId:co.id,expandedUserId:u.id,userId:u.id,convId:u.convs[0].id}); };
+  loginUser = ()=>{ const {company,user}=this.locate(this.selfId); this.setState({screen:'app',isAdmin:false,section:'chat',companyId:company.id,userId:user.id,convId:user.convs[0].id}); };
+  logout = ()=>{ this.setState({screen:'login'}); };
+  goChat = ()=>this.setState({section:'chat'});
+  goPanel = ()=>this.setState({section:'panel'});
+  goRoles = ()=>this.setState({section:'roles'});
+  toggleTheme = ()=>this.setState(s=>({theme:s.theme==='light'?'dark':'light'}));
+  toggleLang = ()=>this.setState(s=>({lang:s.lang==='es'?'en':'es'}));
+
+  onCompanyChange = (e)=>{ const co=this.findCompany(e.target.value); const u=co.users[0]; this.setState({companyId:co.id,expandedUserId:u.id,userId:u.id,convId:u.convs[0].id}); };
+  onUserSearch = (e)=>this.setState({userSearch:e.target.value});
+  toggleUser(uid){ const u=this.findUser(uid); this.setState(s=>({expandedUserId:s.expandedUserId===uid?null:uid, userId:uid, convId:u.convs[0].id})); }
+  selectConv(uid,cid){ this.setState({userId:uid,convId:cid,expandedUserId:uid}); }
+
+  newChat = ()=>{ const {user}=this.locate(this.selfId); const id='new-'+Date.now(); user.convs.unshift({id,title:this.state.lang==='es'?'Nuevo chat':'New chat',when:this.state.lang==='es'?'ahora':'now',messages:[]}); this.setState({convId:id,userId:user.id}); };
+
+  // ---- composer ----
+  onComposerInput = (e)=>this.setState({input:e.target.value});
+  onComposerKey = (e)=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); this.sendMessage(); } };
+  sendMessage = ()=>{
+    const txt=(this.state.input||'').trim(); if(!txt) return;
+    const conv=this.currentConv(); if(!conv) return;
+    conv.messages.push({role:'user',text:txt});
+    if(conv.title==='Nuevo chat'||conv.title==='New chat'){ conv.title = txt.length>34 ? txt.slice(0,34)+'…' : txt; }
+    this.setState({input:'',typing:true});
+    setTimeout(()=>{ conv.messages.push({role:'assistant',text:this.T().demo_reply}); this.setState({typing:false}); }, 900);
+  };
+
+  // ---- roles ----
+  togglePerm(key,role){ this.setState(s=>{ const perms={...s.perms}; perms[key]={...perms[key], [role]:!perms[key][role]}; return {perms}; }); }
+  setUserRole(uid,role){ const u=this.findUser(uid); if(u){ u.role=role; this.forceUpdate(); } }
+
+  componentDidUpdate(){ if(this.msgRef && this.msgRef.current){ this.msgRef.current.scrollTop=this.msgRef.current.scrollHeight; } }
+
+  // ---- i18n ----
+  T(){
+    const D={
+      es:{ signin_title:'Inicia sesión', signin_sub:'Accede a tu espacio de trabajo', email:'Correo', password:'Contraseña', signin:'Entrar', demo_hint:'o entra con un perfil de demostración', demo_admin:'Admin', demo_user:'Usuario', login_foot:'Prototipo · Lumora Console',
+        nav_chat:'Conversaciones', nav_panel:'Panel', nav_roles:'Roles',
+        company:'Empresa', search_users:'Buscar usuario…', users:'Usuarios', conversations:'Conversaciones', new_chat:'Nuevo chat',
+        readonly:'Solo lectura', readonly_note:'Estás viendo la conversación de otro usuario. No puedes escribir en este modo.',
+        composer_ph:'Escribe un mensaje…', composer_foot:'Lumora puede cometer errores. Verifica la información importante.', empty_conv:'Aún no hay mensajes en esta conversación.',
+        role_admin:'Admin', role_agent:'Agente', role_viewer:'Lector',
+        status_active:'Activo', status_disabled:'Desactivado',
+        panel_title:'Panel', panel_sub:'Resumen de empresas, usuarios y actividad',
+        kpi_companies:'Empresas', kpi_users:'Usuarios', kpi_active:'Usuarios activos', kpi_convs:'Conversaciones',
+        usage_title:'Uso por empresa', usage_sub:'Conversaciones registradas', status_title:'Estado de usuarios', active_word:'activos', disabled_word:'desactivados',
+        recent_title:'Actividad reciente',
+        col_user:'Usuario', col_company:'Empresa', col_role:'Rol', col_status:'Estado', col_last:'Último acceso', col_convs:'Conv.', col_msgs:'Mensajes', col_perm:'Permiso',
+        roles_title:'Roles y permisos', roles_sub:'Define qué puede hacer cada rol y asígnalo a tus usuarios',
+        matrix_title:'Matriz de permisos', matrix_sub:'El rol Admin siempre tiene acceso completo', users_roles_title:'Usuarios y roles',
+        perm_view_own:'Ver sus conversaciones', perm_view_all:'Ver todas las snapshots', perm_switch_company:'Cambiar de empresa', perm_manage_users:'Gestionar usuarios', perm_assign_roles:'Asignar roles', perm_view_panel:'Ver el panel',
+        logout:'Cerrar sesión', model:'Lumora 1.0',
+        demo_reply:'Entendido. Esta es una respuesta de ejemplo generada por el asistente. En producción, este texto provendría del modelo conectado a tu backend.' },
+      en:{ signin_title:'Sign in', signin_sub:'Access your workspace', email:'Email', password:'Password', signin:'Sign in', demo_hint:'or enter with a demo profile', demo_admin:'Admin', demo_user:'User', login_foot:'Prototype · Lumora Console',
+        nav_chat:'Conversations', nav_panel:'Dashboard', nav_roles:'Roles',
+        company:'Company', search_users:'Search user…', users:'Users', conversations:'Conversations', new_chat:'New chat',
+        readonly:'Read only', readonly_note:'You are viewing another user\u2019s conversation. You cannot type in this mode.',
+        composer_ph:'Type a message…', composer_foot:'Lumora can make mistakes. Verify important information.', empty_conv:'No messages in this conversation yet.',
+        role_admin:'Admin', role_agent:'Agent', role_viewer:'Viewer',
+        status_active:'Active', status_disabled:'Disabled',
+        panel_title:'Dashboard', panel_sub:'Overview of companies, users and activity',
+        kpi_companies:'Companies', kpi_users:'Users', kpi_active:'Active users', kpi_convs:'Conversations',
+        usage_title:'Usage by company', usage_sub:'Recorded conversations', status_title:'User status', active_word:'active', disabled_word:'disabled',
+        recent_title:'Recent activity',
+        col_user:'User', col_company:'Company', col_role:'Role', col_status:'Status', col_last:'Last access', col_convs:'Conv.', col_msgs:'Messages', col_perm:'Permission',
+        roles_title:'Roles & permissions', roles_sub:'Define what each role can do and assign it to your users',
+        matrix_title:'Permission matrix', matrix_sub:'The Admin role always has full access', users_roles_title:'Users & roles',
+        perm_view_own:'View own conversations', perm_view_all:'View all snapshots', perm_switch_company:'Switch company', perm_manage_users:'Manage users', perm_assign_roles:'Assign roles', perm_view_panel:'View dashboard',
+        logout:'Sign out', model:'Lumora 1.0',
+        demo_reply:'Got it. This is a sample response generated by the assistant. In production, this text would come from the model connected to your backend.' }
+    };
+    return D[this.state.lang] || D.es;
+  }
+
+  colors(){
+    const C={
+      light:{ bg:'#ffffff', fg:'#09090b', card:'#ffffff', cardfg:'#09090b', muted:'#f4f4f5', mutedfg:'#71717a', border:'#e4e4e7', input:'#d4d4d8', accent:'#f4f4f5', primary:'#059669', primaryfg:'#ffffff', sidebar:'#fafafa', rail:'#f4f4f5', green:'#16a34a', greenbg:'#dcfce7', amber:'#b45309', amberbg:'#fef3c7', blue:'#1d4ed8', bluebg:'#dbeafe' },
+      dark:{ bg:'#09090b', fg:'#fafafa', card:'#131316', cardfg:'#fafafa', muted:'#27272a', mutedfg:'#a1a1aa', border:'#27272a', input:'#3f3f46', accent:'#27272a', primary:'#10b981', primaryfg:'#022c22', sidebar:'#0c0c0e', rail:'#161618', green:'#22c55e', greenbg:'#0c2a1a', amber:'#fbbf24', amberbg:'#3a2c10', blue:'#60a5fa', bluebg:'#16243f' }
+    };
+    const c={...C[this.state.theme]};
+    const p=this.props && this.props.primaryColor;
+    if(p){ c.primary=p; }
+    return c;
+  }
+
+  roleInfo(role){
+    const t=this.T();
+    if(role==='admin') return {label:t.role_admin, bg:'var(--bluebg)', fg:'var(--blue)'};
+    if(role==='agent') return {label:t.role_agent, bg:'var(--amberbg)', fg:'var(--amber)'};
+    return {label:t.role_viewer, bg:'var(--muted)', fg:'var(--mutedfg)'};
+  }
+  initials(name){ return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+
+  renderVals(){
+    const s=this.state, t=this.T();
+    const isApp = s.screen==='app';
+    const isAdmin = s.isAdmin;
+    const c=this.colors();
+    const shellStyle = Object.entries(c).map(([k,v])=>`--${k}:${v}`).join(';') + `;font-family:'Geist',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);height:100vh;width:100%;overflow:hidden;-webkit-font-smoothing:antialiased`;
+
+    const navOn={bg:'var(--accent)', fg:'var(--fg)'};
+    const navOff={bg:'transparent', fg:'var(--mutedfg)'};
+    const navFor=(sec)=> s.section===sec ? navOn : navOff;
+    const nc=navFor('chat'), np=navFor('panel'), nr=navFor('roles');
+
+    const base={
+      shellStyle, t,
+      loginAdmin:this.loginAdmin, loginUser:this.loginUser, logout:this.logout,
+      goChat:this.goChat, goPanel:this.goPanel, goRoles:this.goRoles,
+      toggleTheme:this.toggleTheme, toggleLang:this.toggleLang,
+      onCompanyChange:this.onCompanyChange, onUserSearch:this.onUserSearch,
+      newChat:this.newChat, sendMessage:this.sendMessage,
+      onComposerInput:this.onComposerInput, onComposerKey:this.onComposerKey,
+      isLogin: !isApp, isApp,
+      isAdmin, isUser: isApp && !isAdmin,
+      isChat: s.section==='chat', isPanel: s.section==='panel', isRoles: s.section==='roles',
+      isDark: s.theme==='dark', isLight: s.theme==='light',
+      langLabel: s.lang.toUpperCase(),
+      navChatBg:nc.bg, navChatFg:nc.fg, navPanelBg:np.bg, navPanelFg:np.fg, navRolesBg:nr.bg, navRolesFg:nr.fg,
+      companyList: this.companies.map(co=>({id:co.id,name:co.name})),
+      companyId: s.companyId, userSearchVal: s.userSearch,
+      composerValue: s.input, typing: s.typing,
+      msgRef: this.msgRef
+    };
+
+    if(!isApp) return base;
+
+    // selected user / conv
+    const curUser = this.findUser(s.userId);
+    const curCompany = this.findCompany(s.companyId);
+    const curConv = this.currentConv();
+    const selfLoc = this.locate(this.selfId);
+
+    // admin user tree (filtered)
+    const q=(s.userSearch||'').toLowerCase();
+    const userList = (curCompany?curCompany.users:[]).filter(u=> !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)).map(u=>{
+      const ri=this.roleInfo(u.role);
+      const expanded = s.expandedUserId===u.id;
+      return {
+        id:u.id, name:u.name, initials:this.initials(u.name),
+        roleLabel:ri.label, roleBg:ri.bg, roleFg:ri.fg,
+        dot: u.active?'var(--green)':'var(--mutedfg)',
+        rowBg: (s.userId===u.id?'var(--accent)':'transparent'),
+        expanded,
+        onToggle: ()=>this.toggleUser(u.id),
+        convs: u.convs.map(cv=>({ id:cv.id, title:cv.title,
+          bg: (s.convId===cv.id?'var(--accent)':'transparent'),
+          fg: (s.convId===cv.id?'var(--fg)':'var(--mutedfg)'),
+          onSelect: ()=>this.selectConv(u.id,cv.id) }))
+      };
+    });
+
+    // self conversations
+    const selfUser=selfLoc.user;
+    const selfConvs = (selfUser?selfUser.convs:[]).map(cv=>({ id:cv.id, title:cv.title, when:cv.when,
+      bg:(s.convId===cv.id?'var(--accent)':'transparent'), fg:(s.convId===cv.id?'var(--fg)':'var(--fg)'),
+      onSelect: ()=>this.selectConv(selfUser.id,cv.id) }));
+
+    // messages
+    const ownerName = curUser?curUser.name:'';
+    const messages = (curConv?curConv.messages:[]).map(m=>{
+      const isU = m.role==='user';
+      const authorName = isAdmin ? ownerName : (s.lang==='es'?'Tú':'You');
+      return {
+        text:m.text,
+        author: isU ? authorName : 'Lumora',
+        avatarText: isU ? this.initials(authorName) : 'L',
+        avatarBg: isU ? 'var(--muted)' : 'var(--primary)',
+        avatarFg: isU ? 'var(--mutedfg)' : 'var(--primaryfg)',
+        avatarRadius: isU ? '50%' : '9px'
+      };
+    });
+
+    // dashboard data
+    const allUsersFlat=[]; let totalConvs=0, totalMsgs=0, active=0, disabled=0;
+    const usage=[];
+    this.companies.forEach(co=>{
+      let coConvs=0;
+      co.users.forEach(u=>{
+        const msgs=u.convs.reduce((a,cv)=>a+cv.messages.length,0);
+        coConvs+=u.convs.length; totalConvs+=u.convs.length; totalMsgs+=msgs;
+        if(u.active) active++; else disabled++;
+        allUsersFlat.push({u,co,msgs});
+      });
+      usage.push({name:co.name, convs:coConvs});
+    });
+    const maxUsage=Math.max(1,...usage.map(x=>x.convs));
+    const usageByCompany=usage.map(x=>({name:x.name, convs:x.convs, pct:Math.round(x.convs/maxUsage*100)}));
+    const totalUsers=allUsersFlat.length;
+
+    const kpis=[
+      {label:t.kpi_companies, value:String(this.companies.length), note:''},
+      {label:t.kpi_users, value:String(totalUsers), note:active+' '+t.active_word},
+      {label:t.kpi_active, value:String(active), note:disabled+' '+t.disabled_word},
+      {label:t.kpi_convs, value:String(totalConvs), note:totalMsgs+' '+t.col_msgs.toLowerCase()}
+    ];
+    const stat={active, disabled, total:totalUsers, activePct:Math.round(active/Math.max(1,totalUsers)*100)};
+
+    const mkUserRow=({u,co,msgs})=>{
+      const ri=this.roleInfo(u.role);
+      return { id:u.id, name:u.name, email:u.email, initials:this.initials(u.name), company:co.name,
+        roleLabel:ri.label, roleBg:ri.bg, roleFg:ri.fg, roleValue:u.role,
+        dot:u.active?'var(--green)':'var(--mutedfg)', statusLabel:u.active?t.status_active:t.status_disabled, statusColor:u.active?'var(--fg)':'var(--mutedfg)',
+        last:u.last, convs:u.convs.length, msgs,
+        onRole:(e)=>this.setUserRole(u.id, e.target.value) };
+    };
+    const recentActivity=allUsersFlat.map(mkUserRow);
+    const allUsers=allUsersFlat.map(mkUserRow);
+
+    // permission matrix
+    const permKeys=['view_own','view_all','switch_company','manage_users','assign_roles','view_panel'];
+    const permRows=permKeys.map(k=>{
+      const ag=s.perms[k].agent, vw=s.perms[k].viewer;
+      return { key:k, label:t['perm_'+k],
+        agentChecked:ag, agentBg: ag?'var(--primary)':'transparent', agentBorder: ag?'var(--primary)':'var(--input)', onAgent:()=>this.togglePerm(k,'agent'),
+        viewerChecked:vw, viewerBg: vw?'var(--primary)':'transparent', viewerBorder: vw?'var(--primary)':'var(--input)', onViewer:()=>this.togglePerm(k,'viewer') };
+    });
+
+    return Object.assign(base, {
+      userList, selfConvs, messages,
+      kpis, usageByCompany, stat, recentActivity, allUsers, permRows,
+      vm: {
+        userCount: curCompany?curCompany.users.length:0,
+        convTitle: curConv?curConv.title:'',
+        curUserName: curUser?curUser.name:'',
+        curCompanyName: curCompany?curCompany.name:'',
+        emptyConv: !!(curConv && curConv.messages.length===0) && !s.typing,
+        selfName: selfUser?selfUser.name:'', selfInitials: selfUser?this.initials(selfUser.name):'', selfCompany: selfLoc.company?selfLoc.company.name:''
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>
